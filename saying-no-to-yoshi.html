@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saying No to Yoshi | Benjamin Ray Brogdon</title>
+<style>
+@font-face{font-family:Federo;src:url(fonts/federo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Selawik;src:url(fonts/selawk.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Selawik;font-weight:600 700;src:url(fonts/selawksb.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--main:#0077a3;--deep:#006a92;--ink:#0d2430;--pop:#c2410c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Segoe UI",Selawik,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Federo,"Segoe UI",Selawik,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,60px)}h2{font-size:clamp(31px,3.6vw,43px)}h3{font-size:clamp(26px,2.6vw,32px)}
+a{color:var(--main);font-weight:600;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.band{padding:clamp(40px,6vw,84px) max(5vw,18px)}.in{max-width:1160px;margin:auto}
+.main{color:#fff;background:var(--main)}.pop{background:var(--pop);color:#fff}.main a,.pop a{color:#fff}
+/* deco sunburst rising from the bottom edge */
+.main{background:repeating-conic-gradient(from -90deg at 50% 100%,var(--deep) 0 5deg,var(--main) 5deg 10deg)}
+.hero{border-bottom:6px solid #fff;box-shadow:0 6px 0 var(--ink);position:relative}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-bottom:clamp(28px,4vw,56px)}
+nav a{color:#fff;text-decoration:none;padding:10px 0}nav a:first-child{font:400 24px Federo,"Segoe UI",sans-serif;margin-right:auto}nav a:hover{text-decoration:underline}
+.hero{padding-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.stack>*+*{margin-top:18px}.lead{font-size:19px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:13px 22px;border-radius:4px}.btn:hover{background:#24475a}
+.main .btn{background:#fff;color:var(--ink)}.main .btn:hover{background:#dceef5}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px}.btn.line:hover{background:var(--ink);color:#fff}
+.main .btn.line{background:var(--deep);color:#fff}.main .btn.line:hover{background:var(--ink)}
+.me{display:grid;grid-template-columns:clamp(130px,17vw,210px) 1fr;gap:26px;align-items:center}.me img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 0 0 3px #fff,0 0 0 7px var(--ink)}.me .lead{font-size:18px}
+/* playable decision */
+#sim{background:var(--ink);color:#fff;border-radius:4px;box-shadow:0 0 0 3px #fff,0 0 0 8px var(--ink);padding:clamp(20px,2.6vw,32px)}
+#sim p{margin-bottom:14px}#sim .said{font-size:20px;font-weight:600;line-height:1.4}
+#sim button{display:block;width:100%;min-height:48px;margin-top:10px;padding:12px 16px;text-align:left;font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;color:#fff;background:#1b3b4b;border:1px solid #7fa3b5;border-radius:4px;cursor:pointer}
+#sim button:hover{background:#28536a}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;font-size:15px}
+.meters div div{height:10px;border-radius:5px;background:#34586a;overflow:hidden;margin-top:5px}
+.meters i{display:block;height:100%;width:50%;background:#fff;transition:width .4s}
+
+.work{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px clamp(28px,5vw,72px);padding:clamp(30px,4vw,52px) 0;border-top:2px solid var(--ink)}
+.work:first-of-type{margin-top:28px}.work .stack p{max-width:38em}
+.tag{color:var(--pop);font-weight:600;margin-bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.facts b{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1.1;font-family:Federo,sans-serif;font-weight:400;color:var(--pop)}.facts span{font-size:15px;line-height:1.4;display:block}
+.small{font-size:15px}.links{display:flex;flex-wrap:wrap;gap:8px 24px}
+blockquote{margin:0;font-size:clamp(21px,2.4vw,28px);line-height:1.4;font-weight:600}
+footer{font-size:15px;padding:24px max(5vw,18px);background:var(--ink);color:#fff}
+.fig{background:var(--ink);color:#fff;padding:clamp(20px,2.4vw,30px);border-radius:4px;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.fig h4{margin:0 0 6px;font:400 22px/1.25 Federo,"Segoe UI",sans-serif}.fig>p{font-size:15px;line-height:1.5;margin-bottom:16px}
+.bar{margin-top:14px;font-size:16px}.bar span{float:right;font-weight:600}.bar i{display:block;clear:both;height:16px;margin-top:5px;background:#fff}.bar.top i{background:#f08a4b}
+.path{border-top:1px solid #7fa3b5;padding:13px 0;font-size:16px;line-height:1.45}.path:last-child{padding-bottom:0}.path b{display:block}.path.best b{color:#ffab78}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(24px,3vw,48px);margin-top:28px}.cols h3{font-size:24px;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:36px;gap:0 24px}.steps div{border-top:3px solid var(--pop);padding-top:20px;position:relative}
+.steps div::before{content:"";position:absolute;top:-10px;left:0;width:17px;height:17px;background:var(--pop);transform:rotate(45deg)}.steps h3{font-size:22px;margin-bottom:8px}.steps p{font-size:16px;line-height:1.5}
+.pair>*+*{margin-top:26px}figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:4px}figcaption{font-size:15px;margin-top:8px}
+.make{display:grid;grid-template-columns:300px 1fr;gap:clamp(28px,6vw,90px);align-items:center}.make img{width:100%;height:auto;border-radius:22px;border:8px solid var(--ink)}.make h3{font-size:24px;margin-bottom:4px}.make p{max-width:38em}
+.tint{background:#e3f1f7}
+.job{display:grid;grid-template-columns:150px 1fr 1.5fr;gap:6px 32px;padding:22px 0;border-top:1px solid #6d8a99}.job:first-of-type{margin-top:28px}.job h3{font-size:24px}.dark{background:var(--ink);color:#fff}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(32px,5vw,72px)}.quotes blockquote{font-size:clamp(19px,1.9vw,23px)}
+footer{border-top:1px solid #6d8a99}
+@media(max-width:820px){.make img{max-width:230px;margin:auto}.make,.cols,.steps,.quotes,.job{grid-template-columns:minmax(0,1fr)}.steps div{border-top:0;border-left:3px solid var(--pop);padding:0 0 24px 24px}.steps div::before{top:4px;left:-10px}.steps div:last-child{padding-bottom:0}}
+@media(max-width:820px){.two,.work{grid-template-columns:minmax(0,1fr)}nav a:first-child{width:100%}}
+@media(max-width:480px){.me{grid-template-columns:minmax(0,1fr)}.me img{width:180px;margin:7px}nav{column-gap:14px;font-size:15px}.facts{gap:12px}.facts span{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.who{margin:14px 0 18px;display:grid;grid-template-columns:clamp(110px,34%,160px) 1fr;gap:18px;align-items:center}.who img{width:100%;height:auto;display:block;border-radius:4px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px;margin:28px 0 24px}.vids a{color:inherit;text-decoration:none;display:block}.vids h3{margin:14px 0 4px}.vids a:hover h3{text-decoration:underline}.shot{position:relative;display:block}.shot img{width:100%;height:auto;display:block;border-radius:4px}.shot:after{content:"";position:absolute;right:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:var(--pop) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/28px no-repeat}.vids a{font-weight:400}
+
+.page{max-width:820px;margin:auto}.page>*+*{margin-top:20px}.page h2{margin-top:56px;font-size:clamp(28px,3.2vw,38px)}.page h3{margin-top:34px;font-size:26px}.page>h2:first-child{margin-top:0}
+.page ul,.page ol{margin-bottom:0;padding-left:1.3em}.page li+li{margin-top:9px}
+.top{padding-bottom:clamp(36px,5vw,64px)}.top .sub{font-size:clamp(19px,2vw,23px);margin-top:14px}.top h1{max-width:18em}
+.note{background:#e3f1f7;border-radius:4px;padding:20px 24px}.note>*+*{margin-top:6px}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}.split>div>*+*{margin-top:18px}
+.stat p:first-child{font:400 28px/1.2 Federo,sans-serif;color:var(--pop)}.stat b{font-weight:400}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid #b9cdd6}tr:last-child>*{border-bottom:1px solid #b9cdd6}th[scope=col]{color:var(--pop);border-top:2px solid var(--ink)}th[scope=row]{min-width:120px}
+details{border-top:2px solid var(--ink);padding:16px 0 4px}details+details{margin-top:12px}details>*+*{margin-top:14px}details details{border-top:1px solid #b9cdd6;margin-left:0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:baseline}summary::-webkit-details-marker{display:none}summary h3,summary h4{margin:0!important}summary h4{font:600 18px/1.4 "Segoe UI",Selawik,sans-serif}summary::after{content:"+";font-size:28px;line-height:1;color:var(--pop)}details[open]>summary::after{content:"−"}summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.course{border-left:4px solid var(--pop);padding:4px 0 4px 18px;font-size:19px;margin-top:30px!important}.course+p{margin-top:8px!important}
+.ask{background:var(--ink);color:#fff;border-radius:4px;padding:26px 28px;margin-top:48px!important}.ask p{font-size:21px;margin-bottom:16px}.ask .btn{background:#fff;color:var(--ink)}.ask .btn.line{background:none;color:#fff}
+.prompt{background:#f1f6f8;border-radius:4px;padding:20px 24px}.prompt>*+*{margin-top:12px}.next{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px}
+figure img[width="313"]{width:min(100%,360px)}
+@media(max-width:480px){th[scope=row]{min-width:92px}}
+</style></head><body>
+<header class="band main hero top"><div class="in"><nav aria-label="Main"><a href="index.html">Benjamin Ray Brogdon</a><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a href="index.html#ai">AI</a><a href="index.html#writing">Writing</a><a href="index.html#contact">Contact</a></nav>
+<h1>Saying No to Yoshi</h1><p class="sub">Designing for the IBM Consulting Academy</p></div></header>
+<main class="band"><article class="page">
+<div class="split"><div><div class="note"><p><b>Brandon Hall Group Gold, 2022 and 2026.</b> The IBM Consulting Academy won for Best Use of Games or Simulations for Learning, and later for Best Use of a Blended Learning Program. I designed and wrote nine of the program’s simulations, essentially an entire season of television.</p></div>
+<p>IBM needed to teach its Band 9 consultants the skills that don’t fit on a slide: walking into a client dinner with presence, keeping trust when a project slips, finding the real opportunity instead of jumping to a technical fix, and negotiating a change without turning it into win/lose. I designed and wrote a connected season of live-action branching simulations that let them practice those skills inside one fictional client account, with a cast that remembers what you did.</p></div>
+<div><figure><a href="img/astor-place.jpg"><img src="img/astor-place.jpg" alt="Astor Place in Manhattan on a rainy day, seen from an upper floor" loading="lazy" width="1100" height="1467"></a></figure></div></div>
+<h2>The Ideal Band 9 Consultant</h2>
+<p>Designing every optimal path meant deciding, decision by decision, what great actually looks like at this level. The same person kept emerging:</p>
+<ul><li><b>Leads with presence, not ego.</b> Listens first, reads the room, and builds on what the client just said instead of launching into a pitch.</li><li><b>Stays relentlessly client-centric.</b> Doesn’t upsell, doesn’t overpromise what IBM can do, and pushes back when an easy yes would create scope creep. The client’s real interest beats short-term comfort.</li><li><b>Builds trust through honesty.</b> Owns IBM’s mistakes plainly, names the client’s missteps diplomatically, and never turns a confidence into ammunition later.</li><li><b>Develops the people around them.</b> Treats a colleague’s growth and a stakeholder’s ambitions as part of the job, not a distraction from the deliverable.</li><li><b>Negotiates for win-win.</b> Stays calm enough to walk away rather than force a bad deal, and looks for the outcome both sides can live with.</li><li><b>Exercises judgment in the gray.</b> Asks questions before reaching for solutions, and manages the relationship through the good stretches and the bad ones alike.</li></ul>
+<p>Every scene below is built to pull a learner toward that profile, and to show them the cost when they drift from it.</p>
+<div class="tbl"><table><tr><th scope="row">Client</th><td>IBM Consulting Academy, Band 9 track, via ETU (EmpowerTheUser, now Skillwell)</td></tr><tr><th scope="row">My role</th><td>Senior Instructional Designer and simulation writer/on-set Producer: story architecture, cast, scene design, decision and scoring logic, scripts, build in ETU Modeler, IBM reviews and playbacks, on-set for the shoot</td></tr><tr><th scope="row">Scope</th><td>A four-swim-lane season of paired diagnostic and developmental simulations, nine of them written by me. One developmental simulation alone ran to 65 decision points scored against 8 skills, with more than 100 reviewer comments worked through.</td></tr><tr><th scope="row">Timeline</th><td>Story deck and design workshop with IBM in August 2022, scripts built and reviewed in the fall, live-action shoot in New York in December 2022</td></tr><tr><th scope="row">Format</th><td>First-person, live-action branching video, filmed with SAG actors on location at Astor Place in Manhattan</td></tr><tr><th scope="row">Stakeholders</th><td>IBM Consulting Academy stakeholders, plus SME reviewers across IBM’s global consulting practice</td></tr></table></div>
+<h2>The Problem</h2>
+<p>IBM’s core consulting training used to run in physical classrooms. It was expensive, and it topped out at about 5,000 consultants a year. IBM wanted to reach twenty times that many, without losing what made the classroom work: a chance to practice judgment, not just absorb content.</p>
+<p>Band 9 consultants don’t fail for lack of knowledge. They struggle with things that only show up over the life of an account. A single scenario can test whether someone picks the right reply. It can’t show them that how they treated a client at dinner shapes whether that client trusts them when the project goes sideways three months later. That takes a story.</p>
+<h2>The Design: one account, one cast, four swim lanes</h2>
+<p>I set the entire season inside a single fictional client, <b>Essora Industries</b>, a global distribution company (think of a fictional Unilever), so every decision carries forward. The learner joins a long-running IBM engagement as the new Band 9 Consultant and has to earn their place in it. The learner steps into the Essora account at the same time that Yoshi steps into his role at Essora who has inherited the IBM account.</p>
+<details><summary><h3>The Cast</h3></summary><ul><li><b>Yoshi</b>, Essora’s ambitious senior stakeholder, eager to make his mark and quick to push his own ideas. The relationship the learner has to earn.</li><li><b>Justine</b>, Yoshi’s senior colleague at Essora, measured and experienced.</li><li><b>IBM’s account partner</b> (Alexander in the design, Alexandra on screen), who owns the long-standing client relationship.</li><li><b>Esther</b>, the departing Band 9 the learner replaces, and <b>Pieter</b>, a newer Band 8 she mentors.</li><li><b>Santino</b> and <b>Kayin</b>, the IBM delivery team, Kayin as the Distinguished Engineer who wishes people would listen to her.</li><li><b>Daniel</b>, Essora’s technical lead, quietly carrying a team that has lost people.</li><li><b>Bradley</b>, Essora’s economic buyer, who only appears when money is on the table.</li></ul>
+<p>Each swim lane opens with a <b>diagnostic</b> simulation, so an experienced consultant can test out, and continues with a <b>developmental</b> simulation for anyone who needs the practice.</p></details>
+<details open><summary><h3>The Story</h3></summary><details><summary><h4>Swim lane 1: Executive Presence and Eminence</h4></summary><p><b>Diagnostic.</b> The learner’s first night on the account: dinner with the account partner, Justine, and Yoshi. The optimal introduction shows presence and puts the clients at ease while picking up on what they just said. The suboptimal one is so effusive about them that it undersells the learner. The critical one talks over Yoshi. Then Yoshi challenges whether the learner is just there to upsell the latest IBM products, and the learner has to stay client-centric without overpromising.</p>
+<p>A follow-up with Esther and the account partner asks the learner to think about <b>eminence</b>: building visibility and credibility inside and outside IBM, and recognizing that this project could be a win for Yoshi, too.</p>
+<p><b>Developmental.</b> The learner coaches Kayin, the brilliant engineer who dismisses Daniel as a relic, toward seeing Daniel as an ally and turning her expertise into real influence. A check-in with the account partner closes the loop: is the project healthy, and are the people on it growing?</p></details>
+<details><summary><h4>Swim lane 2: Know Your Client, Building Quality Relationships, Personal Power</h4></summary><p><b>Diagnostic.</b> Coffee with Yoshi to build the rapport the dinner didn’t. Then a check-in with Esther and Pieter about Esther’s new client, SideStretch, who are profitable, comfortable, and allergic to change. The learner has to coach with open, powerful questions, not push wholesale upselling. IBM’s SMEs told us that upselling pressure is a real, and wrong, habit at Band 9, so it became a critical path.</p>
+<p><b>Developmental: Maintaining Client Trust.</b> An implementation the learner inherited is behind schedule. Four scenes:</p>
+<ol><li>An internal meeting with Kayin and her team member Tasia, where the learner has to get the real timeline instead of the hopeful one, without joining in on the blame.</li><li>A call with Daniel, who admits Essora has lost people and fallen behind. The learner has to listen without blaming, and must not repeat his candor to the client later. Doing so is scored as a betrayal.</li><li>A strategy call with the account partner and Santino about how to break the news, with a timeline that’s realistic rather than flattering.</li><li>On-site at Essora, telling Justine and Yoshi. The optimal path owns IBM’s misses honestly, names Essora’s delays diplomatically, and pivots to what comes next. One design note from the IBM review stuck with me: it is harder to tell a client they made a mistake than to say we made one.</li></ol></details>
+<details><summary><h4>Swim lane 3: Thinking Critically, Opportunity Identification, Mastering the Value Prop</h4></summary><p><b>Diagnostic.</b> After the missed deadlines, Yoshi and Justine complain about the manual work of moving data from export to analysis. Yoshi wants a tech fix, now. The optimal learner asks open questions, doesn’t promise that IBM can solve it, and proposes talking to Essora’s people first. Pushing back too hard makes Yoshi lose face in front of Justine and ends the scene early. Several of these options were flagged in the design as culturally nuanced, so we worked them through with IBM’s global reviewers.</p>
+<p><b>Developmental (22 to 24 decisions).</b> The learner works out who needs to be in the room, runs interviews with Essora staff alongside Band 7 and Band 8 colleagues, synthesizes the data with the team, and shapes a consultative recommendation. Endings vary based on how much buy-in the learner earns.</p></details>
+<details><summary><h4>Swim lane 4: Negotiation</h4></summary><p><b>Diagnostic.</b> The work uncovers a project change request to the statement of work. The learner preps with the account partner: likely objections, trade-offs versus walk-away points, and a stance built on negotiation, not selling. Then the negotiation itself with Justine, Yoshi, and Bradley. When Bradley won’t move, the optimal learner stays calm and walks away to regroup rather than offering a take-it-or-leave-it deal.</p>
+<p><b>Developmental.</b> The learner goes back to Kayin to find concessions, preps the second round with the account partner around each stakeholder’s must-wins, and reopens the negotiation by showing Essora they were heard, without pitting Yoshi against his own colleagues.</p></details></details>
+<h2>Scored against IBM’s Band 9 skills matrix</h2>
+<p>Every decision is scored as optimal, suboptimal, or critical against the Band 9 skills, including <b>Consult with a point of view</b>, <b>Executive presence</b>, <b>Problem solving</b>, <b>Persuasive communications</b>, <b>Emotional intelligence</b>, <b>Collaborate with decision-makers to co-create win-win scenarios</b>, and <b>Manage client relationship dynamics in good and bad times</b>. That scoring is what powers the adaptive routing: strong performers test out, and everyone else gets practice aimed at their actual gaps.</p>
+<h2>One decision, three paths</h2>
+<p>Here’s one example for how the writing and the scoring work together. Midway through the season, Yoshi gets excited about exploring blockchain, an idea well outside the project’s scope. The learner has to answer him.</p>
+<ul><li><b>Say yes to keep him happy.</b> Yoshi is delighted. Later that day, the account partner calls: Yoshi now thinks he has a green light, and she has to walk back scope creep that would wreck the timeline and budget. Friendly, and critical.</li><li><b>Tell him the facts plainly.</b> Everything the learner says is true, and Yoshi is still upset. He hears a no, not a partner. The account partner calls to say the relationship needs repair.</li><li><b>Find the common ground.</b> The learner doesn’t dismiss the idea, shares the interest, and offers to connect Yoshi with IBM’s blockchain experts in a separate conversation so it doesn’t derail the current work. The reply is short and matches Yoshi’s own way of writing. He thanks the learner for helping him see both sides. Optimal.</li></ul>
+<figure><a href="img/on-set.jpg"><img src="img/on-set.jpg" alt="A camera monitor on set shows an actor mid-scene, with a Manhattan street behind it" loading="lazy" width="1400" height="1050"></a></figure>
+<p>None of the three is a trick question. All of them are things a smart consultant might actually say, which is why the scene measures judgment instead of recall.</p>
+<h2>How I worked</h2>
+<ul><li><b>Story first, with the client in the room.</b> I built the IBM Band 9 Story Deck and took it into a design workshop with IBM, asking whether each touchpoint was something a Band 9 really faces and what kind of engagement would ring true across every geography.</li><li><b>Built in the platform.</b> I learned ETU Modeler and its blueprint and skill-mapping process on the job, then built the branching, scoring, coaching, and feedback directly in it.</li><li><b>Reviewed hard, globally.</b> IBM reviewers commented decision point by decision point. IBM stakeholders pushed back on any decision that built story without diagnosing a skill. Reviewers from different regions asked whether a personal conversation would land the same way in Northern Europe or Latin America. That’s the feedback that makes a global program work, and I folded it in without breaking the story’s continuity.</li><li><b>Prototyped with AI before it was widespread.</b> In fall 2022, I used early AI image generation to explore concept art for Essora’s brand and the Band 9 characters.</li><li><b>Shot it.</b> In December 2022, I was in New York for the live-action shoot with SAG actors, filmed on location at the historic Astor Place.</li></ul>
+<figure><a href="img/on-set-wide.jpg"><img src="img/on-set-wide.jpg" alt="Crew and actors between takes in a bright office, with a boom microphone overhead" loading="lazy" width="1500" height="1125"></a></figure>
+<h2>What the program delivered</h2>
+<p>My simulations were part of a larger program, co-developed by IBM and ETU, with more than 40 simulations in all. As a whole, it reported:</p>
+<div class="split"><div><div class="note stat"><p><b>20x reach</b></p>
+<p>From about 5,000 consultants a year toward 100,000</p></div></div>
+<div><div class="note stat"><p><b>27% less seat time</b></p>
+<p>Learners test out of what they already know</p></div></div>
+<div><div class="note stat"><p><b>81 NPS</b></p>
+<p>For the immersive training experience</p></div></div></div>
+<p>The program also reported $5.6 million in savings from its first 45,000-learner rollout, and it won Brandon Hall Gold in 2022 and 2026.</p>
+<h2>What this means for your team</h2>
+<p>Most simulation work is either good instructional design with flat writing, or good writing with no learning architecture underneath. This project needed both, inside an enterprise platform, for a global audience, under heavy review. That’s the work I do best:</p>
+<ul><li><b>Turning a skills matrix into decisions</b> that measure judgment, not recall</li><li><b>Writing characters and stories</b> that senior professionals take seriously</li><li><b>Designing continuity and consequence</b> across a whole season</li><li><b>Running global SME reviews</b> without losing the thread</li><li><b>Shipping award-winning work at any budget.</b> I also wrote the Brandon Hall Gold-winning <a href="best-of-intentions.html">Mitigating the Best of Intentions</a> for Lincoln Financial, a single synthetic-avatar sim at the other end of the production spectrum.</li></ul>
+<div class="ask"><p><b>Have a skill that’s hard to teach?</b> Let’s talk.</p><div class="btns"><a class="btn" href="mailto:benjaminrbrogdon@gmail.com">Email me</a><a class="btn line" href="https://www.linkedin.com/in/benjaminbrogdon/">LinkedIn</a></div></div>
+<p class=small>Sources: <a href="https://elearningcasestudies.com/personalized-learning-at-scale-for-ibm/">eLearning Case Studies: Personalized Learning at Scale for IBM</a> · <a href="https://podcast.brandonhall.com/wp-content/uploads/2022/12/MC_Executive-Interview_IBM-Consulting-ETU_EP-236.pdf">Brandon Hall executive interview with IBM Consulting and ETU</a> · <a href="https://podcast.brandonhall.com/excellence-at-work-episode-236-etu-ibm-consulting-learning-personalization-at-scale/">Brandon Hall Excellence at Work, Episode 236</a></p>
+</article></main>
+<section class="band tint"><div class="in"><h2>More of my work</h2><div class="next"><a href="bleeding-kid-clause.html">The Bleeding Kid Clause</a><a href="best-of-intentions.html">Mitigating the Best of Intentions</a><a href="ai-work.html">AI Work</a><a href="elearning.html">eLearning Samples</a></div></div></section>
+<footer><div class="in">Benjamin Ray Brogdon, St. Louis, Missouri</div></footer>
+</body></html>

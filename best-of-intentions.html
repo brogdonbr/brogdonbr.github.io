@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mitigating the Best of Intentions | Benjamin Ray Brogdon</title>
+<style>
+@font-face{font-family:Federo;src:url(fonts/federo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Selawik;src:url(fonts/selawk.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Selawik;font-weight:600 700;src:url(fonts/selawksb.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--main:#0077a3;--deep:#006a92;--ink:#0d2430;--pop:#c2410c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Segoe UI",Selawik,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Federo,"Segoe UI",Selawik,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,60px)}h2{font-size:clamp(31px,3.6vw,43px)}h3{font-size:clamp(26px,2.6vw,32px)}
+a{color:var(--main);font-weight:600;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.band{padding:clamp(40px,6vw,84px) max(5vw,18px)}.in{max-width:1160px;margin:auto}
+.main{color:#fff;background:var(--main)}.pop{background:var(--pop);color:#fff}.main a,.pop a{color:#fff}
+/* deco sunburst rising from the bottom edge */
+.main{background:repeating-conic-gradient(from -90deg at 50% 100%,var(--deep) 0 5deg,var(--main) 5deg 10deg)}
+.hero{border-bottom:6px solid #fff;box-shadow:0 6px 0 var(--ink);position:relative}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-bottom:clamp(28px,4vw,56px)}
+nav a{color:#fff;text-decoration:none;padding:10px 0}nav a:first-child{font:400 24px Federo,"Segoe UI",sans-serif;margin-right:auto}nav a:hover{text-decoration:underline}
+.hero{padding-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.stack>*+*{margin-top:18px}.lead{font-size:19px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:13px 22px;border-radius:4px}.btn:hover{background:#24475a}
+.main .btn{background:#fff;color:var(--ink)}.main .btn:hover{background:#dceef5}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px}.btn.line:hover{background:var(--ink);color:#fff}
+.main .btn.line{background:var(--deep);color:#fff}.main .btn.line:hover{background:var(--ink)}
+.me{display:grid;grid-template-columns:clamp(130px,17vw,210px) 1fr;gap:26px;align-items:center}.me img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 0 0 3px #fff,0 0 0 7px var(--ink)}.me .lead{font-size:18px}
+/* playable decision */
+#sim{background:var(--ink);color:#fff;border-radius:4px;box-shadow:0 0 0 3px #fff,0 0 0 8px var(--ink);padding:clamp(20px,2.6vw,32px)}
+#sim p{margin-bottom:14px}#sim .said{font-size:20px;font-weight:600;line-height:1.4}
+#sim button{display:block;width:100%;min-height:48px;margin-top:10px;padding:12px 16px;text-align:left;font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;color:#fff;background:#1b3b4b;border:1px solid #7fa3b5;border-radius:4px;cursor:pointer}
+#sim button:hover{background:#28536a}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;font-size:15px}
+.meters div div{height:10px;border-radius:5px;background:#34586a;overflow:hidden;margin-top:5px}
+.meters i{display:block;height:100%;width:50%;background:#fff;transition:width .4s}
+
+.work{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px clamp(28px,5vw,72px);padding:clamp(30px,4vw,52px) 0;border-top:2px solid var(--ink)}
+.work:first-of-type{margin-top:28px}.work .stack p{max-width:38em}
+.tag{color:var(--pop);font-weight:600;margin-bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.facts b{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1.1;font-family:Federo,sans-serif;font-weight:400;color:var(--pop)}.facts span{font-size:15px;line-height:1.4;display:block}
+.small{font-size:15px}.links{display:flex;flex-wrap:wrap;gap:8px 24px}
+blockquote{margin:0;font-size:clamp(21px,2.4vw,28px);line-height:1.4;font-weight:600}
+footer{font-size:15px;padding:24px max(5vw,18px);background:var(--ink);color:#fff}
+.fig{background:var(--ink);color:#fff;padding:clamp(20px,2.4vw,30px);border-radius:4px;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.fig h4{margin:0 0 6px;font:400 22px/1.25 Federo,"Segoe UI",sans-serif}.fig>p{font-size:15px;line-height:1.5;margin-bottom:16px}
+.bar{margin-top:14px;font-size:16px}.bar span{float:right;font-weight:600}.bar i{display:block;clear:both;height:16px;margin-top:5px;background:#fff}.bar.top i{background:#f08a4b}
+.path{border-top:1px solid #7fa3b5;padding:13px 0;font-size:16px;line-height:1.45}.path:last-child{padding-bottom:0}.path b{display:block}.path.best b{color:#ffab78}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(24px,3vw,48px);margin-top:28px}.cols h3{font-size:24px;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:36px;gap:0 24px}.steps div{border-top:3px solid var(--pop);padding-top:20px;position:relative}
+.steps div::before{content:"";position:absolute;top:-10px;left:0;width:17px;height:17px;background:var(--pop);transform:rotate(45deg)}.steps h3{font-size:22px;margin-bottom:8px}.steps p{font-size:16px;line-height:1.5}
+.pair>*+*{margin-top:26px}figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:4px}figcaption{font-size:15px;margin-top:8px}
+.make{display:grid;grid-template-columns:300px 1fr;gap:clamp(28px,6vw,90px);align-items:center}.make img{width:100%;height:auto;border-radius:22px;border:8px solid var(--ink)}.make h3{font-size:24px;margin-bottom:4px}.make p{max-width:38em}
+.tint{background:#e3f1f7}
+.job{display:grid;grid-template-columns:150px 1fr 1.5fr;gap:6px 32px;padding:22px 0;border-top:1px solid #6d8a99}.job:first-of-type{margin-top:28px}.job h3{font-size:24px}.dark{background:var(--ink);color:#fff}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(32px,5vw,72px)}.quotes blockquote{font-size:clamp(19px,1.9vw,23px)}
+footer{border-top:1px solid #6d8a99}
+@media(max-width:820px){.make img{max-width:230px;margin:auto}.make,.cols,.steps,.quotes,.job{grid-template-columns:minmax(0,1fr)}.steps div{border-top:0;border-left:3px solid var(--pop);padding:0 0 24px 24px}.steps div::before{top:4px;left:-10px}.steps div:last-child{padding-bottom:0}}
+@media(max-width:820px){.two,.work{grid-template-columns:minmax(0,1fr)}nav a:first-child{width:100%}}
+@media(max-width:480px){.me{grid-template-columns:minmax(0,1fr)}.me img{width:180px;margin:7px}nav{column-gap:14px;font-size:15px}.facts{gap:12px}.facts span{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.who{margin:14px 0 18px;display:grid;grid-template-columns:clamp(110px,34%,160px) 1fr;gap:18px;align-items:center}.who img{width:100%;height:auto;display:block;border-radius:4px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px;margin:28px 0 24px}.vids a{color:inherit;text-decoration:none;display:block}.vids h3{margin:14px 0 4px}.vids a:hover h3{text-decoration:underline}.shot{position:relative;display:block}.shot img{width:100%;height:auto;display:block;border-radius:4px}.shot:after{content:"";position:absolute;right:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:var(--pop) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/28px no-repeat}.vids a{font-weight:400}
+
+.page{max-width:820px;margin:auto}.page>*+*{margin-top:20px}.page h2{margin-top:56px;font-size:clamp(28px,3.2vw,38px)}.page h3{margin-top:34px;font-size:26px}.page>h2:first-child{margin-top:0}
+.page ul,.page ol{margin-bottom:0;padding-left:1.3em}.page li+li{margin-top:9px}
+.top{padding-bottom:clamp(36px,5vw,64px)}.top .sub{font-size:clamp(19px,2vw,23px);margin-top:14px}.top h1{max-width:18em}
+.note{background:#e3f1f7;border-radius:4px;padding:20px 24px}.note>*+*{margin-top:6px}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}.split>div>*+*{margin-top:18px}
+.stat p:first-child{font:400 28px/1.2 Federo,sans-serif;color:var(--pop)}.stat b{font-weight:400}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid #b9cdd6}tr:last-child>*{border-bottom:1px solid #b9cdd6}th[scope=col]{color:var(--pop);border-top:2px solid var(--ink)}th[scope=row]{min-width:120px}
+details{border-top:2px solid var(--ink);padding:16px 0 4px}details+details{margin-top:12px}details>*+*{margin-top:14px}details details{border-top:1px solid #b9cdd6;margin-left:0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:baseline}summary::-webkit-details-marker{display:none}summary h3,summary h4{margin:0!important}summary h4{font:600 18px/1.4 "Segoe UI",Selawik,sans-serif}summary::after{content:"+";font-size:28px;line-height:1;color:var(--pop)}details[open]>summary::after{content:"−"}summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.course{border-left:4px solid var(--pop);padding:4px 0 4px 18px;font-size:19px;margin-top:30px!important}.course+p{margin-top:8px!important}
+.ask{background:var(--ink);color:#fff;border-radius:4px;padding:26px 28px;margin-top:48px!important}.ask p{font-size:21px;margin-bottom:16px}.ask .btn{background:#fff;color:var(--ink)}.ask .btn.line{background:none;color:#fff}
+.prompt{background:#f1f6f8;border-radius:4px;padding:20px 24px}.prompt>*+*{margin-top:12px}.next{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px}
+figure img[width="313"]{width:min(100%,360px)}
+@media(max-width:480px){th[scope=row]{min-width:92px}}
+</style></head><body>
+<header class="band main hero top"><div class="in"><nav aria-label="Main"><a href="index.html">Benjamin Ray Brogdon</a><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a href="index.html#ai">AI</a><a href="index.html#writing">Writing</a><a href="index.html#contact">Contact</a></nav>
+<h1>Mitigating the Best of Intentions</h1><p class="sub">Designing an award-winning unconscious bias simulation</p></div></header>
+<main class="band"><article class="page">
+<div class="note"><p><b>Brandon Hall Group Gold, 2023.</b> I designed and wrote the unconscious bias simulation inside Lincoln Financial Group’s Leadership Lab, the manager development program that <a href="https://www.lincolnfinancial.com/public/aboutus/newsroom/stories/lincoln-financial-group-recognized-for-excellence-in-employee-development-and-leadership-programs">Lincoln’s own newsroom featured</a> for winning Gold.</p></div>
+<p>LFG’s managers could spot unconscious bias in the abstract. What they struggled with was the next sentence: what to actually say to a well-meaning colleague in the moment, without making them defensive. I built one 10-minute, first-person simulation that puts the learner in exactly that conversation, twice, with the stakes rising the second time.</p>
+<h2>Both ends of the design spectrum</h2>
+<p>The same year, I designed and wrote a live-action season for IBM. The two projects sit at opposite ends of what a simulation can be, and the craft underneath is the same.</p>
+<div class="tbl"><table><tr><th scope="col"></th><th scope="col">IBM Consulting Academy</th><th scope="col">Lincoln Financial Leadership Lab</th></tr><tr><th scope="row">Format</th><td>Live-action video, SAG actors, on location in Manhattan</td><td>Synthetic AI avatars (Synthesia) with live voiceover</td></tr><tr><th scope="row">Scale</th><td>A four-swim-lane season, a nine-character cast, 65 decision points in a single sim</td><td>One 10-minute simulation, two characters, eight decision points</td></tr><tr><th scope="row">Audience</th><td>Band 9 consultants, globally</td><td>600 people managers across two cohorts</td></tr><tr><th scope="row">The design challenge</th><td>Continuity and consequence across an entire client account</td><td>Precision: every line and every option has to earn its place</td></tr><tr><th scope="row">Result</th><td>Brandon Hall Gold</td><td>Brandon Hall Gold</td></tr></table></div>
+<p>The sprawling version is on <a href="saying-no-to-yoshi.html">Saying No to Yoshi</a>. This page is the compact one, and it makes a point I care about: a budget-friendly synthetic format can win at the highest level when the design is right.</p>
+<div class="tbl"><table><tr><th scope="row">Client</th><td>Lincoln Financial Group, Leadership Lab, via ETU (EmpowerTheUser, now Skillwell)</td></tr><tr><th scope="row">My role</th><td>Simulation designer and writer: business case, skills matrix, characters, story outlines, decision and scoring logic, coaching and feedback, scripts, client reviews</td></tr><tr><th scope="row">Timeline</th><td>Design approved in January 2023, scripted and reviewed in February, SCORM delivered April 2023</td></tr><tr><th scope="row">Format</th><td>First-person branching simulation, synthetic avatars with live voiceover, a practice coach, and an assess-practice-assess structure</td></tr></table></div>
+<h2>The Story</h2>
+<p>The learner is a manager on a Teams call with <b>Alejandro</b>, a project manager in his early 60s: confident, trusted, well-intentioned, and unaware. A workstream lead has left suddenly, and the learner suggests Neve as the replacement.</p>
+<figure><a href="img/alejandro.jpg"><img src="img/alejandro.jpg" alt="Alejandro, the synthetic avatar: a project manager in his early 60s" loading="lazy" width="313" height="231"></a></figure>
+<details><summary><h3>Scene 1: “What did you mean by ‘the right kind of person’?”</h3></summary><p>Alejandro says Neve isn’t “the right kind of person” for the project. She’s young, she’s only been there a year, and she works remotely in another time zone. He’d rather give it to someone in the office. That’s <b>ageism</b> and <b>proximity bias</b>, and across four decisions the learner has to help him see it.</p></details>
+<details><summary><h3>Scene 2: “Has she actually asked you for additional support?”</h3></summary><p>Weeks later, Alejandro is glowing: Neve has been amazing, and he thanks the learner for checking his thinking. Then he asks for advice. Catherine is coming back from family leave, and he’s worried she’ll be too distracted by a new baby to lead the blockchain initiative. Maybe she should come into the office. Now it’s <b>gender bias</b>, with proximity bias creeping back, and it comes from someone who thinks he’s being kind.</p>
+<p>The second scene is the real test. Recognizing bias once is easy. <b>Recognizing it again, in a harder and more sympathetic form, is the skill.</b></p></details>
+<h2>Core Principle: Never Tell Him He’s Biased</h2>
+<p>Every decision point offers three plausible responses. The scoring follows one rule that runs through the whole simulation: <b>the optimal path is always the question that lets Alejandro get there himself.</b></p>
+<ul><li><b>Optimal:</b> “What do you mean by ‘right kind of person’? Can you tell me more about who you imagine that is?” Alejandro starts unpacking his own assumption.</li><li><b>Suboptimal:</b> “Are you sure you’re not dismissing Neve prematurely?” It’s true, but it’s an accusation, and he gets defensive.</li><li><b>Critical:</b> Work around the problem (“Jacob doesn’t have capacity, so it has to be Neve”). The project moves forward, and the bias stays exactly where it was.</li></ul>
+<p>This teaches the part most bias training skips: <b>calling out bias badly also fails.</b> Scolding, shaming, or reminding someone of their last mistake all shut the conversation down. One decision point is built entirely around acknowledging Alejandro’s good intentions before challenging his assumption, because people need a growth mindset to change, and shame takes it away.</p>
+<h2>Scored Against Five Skills</h2>
+<p>Every decision is scored optimal (100%), suboptimal (50%), or critical (0%) against a five-skill matrix built with Lincoln:</p>
+<ol><li>Illustrating what a culture of inclusivity looks like and how to nurture it</li><li>Identifying unconscious biases that may influence decisions</li><li>Reinforcing the importance of overcoming unconscious biases</li><li>Helping others employ best practices to recognize their unconscious biases</li><li>Helping others implement tools, strategies, and practices to manage unconscious biases</li></ol>
+<p>Each decision also maps to a named behavior and its consequence, so the feedback explains <i>why</i> a choice works or doesn’t, not just whether it was right. Learners who fail unlock Practice Mode, with coaching from <b>Jada</b>, the simulation’s guide, at every decision.</p>
+<h2>Measured at Every Level</h2>
+<ul><li><b>Reaction:</b> An in-simulation survey, required to mark completion.</li><li><b>Learning:</b> An assess-practice-assess design, so learners who already have the skill can show it and move on.</li><li><b>Behavior:</b> Leadership Lab’s 360 survey at the start and again 4 to 6 months later, completed by learners <i>and their direct reports</i>, so managers see whether their self-perception matches their team’s.</li><li><b>Results:</b> Manager confidence in identifying and overcoming unconscious bias, plus dashboards on completions, decisions, mistakes, and skill-score distribution, so Lincoln could aim the rest of the program at the weakest skill.</li></ul>
+<h2>What This Means For Your Team</h2>
+<p>Not every skill needs a film crew. When the conversation is the content, a tightly designed synthetic simulation can be faster, cheaper, and easier to update, and still win at the highest level. I can work at either end of that range and help you decide which one your problem actually needs:</p>
+<ul><li><b>Writing difficult conversations</b> that people recognize from their own work</li><li><b>Designing feedback that changes behavior</b>, not just a score</li><li><b>Choosing the right production level</b> for the budget and the skill</li><li><b>Measuring past completion</b>, all the way to behavior</li></ul>
+<div class="ask"><p><b>Would you like to see what it looks like to design an award-winning simulation?</b> Let’s talk.</p><div class="btns"><a class="btn" href="mailto:benjaminrbrogdon@gmail.com">Email me</a><a class="btn line" href="https://www.linkedin.com/in/benjaminbrogdon/">LinkedIn</a></div></div>
+<p class=small>Source: <a href="https://www.lincolnfinancial.com/public/aboutus/newsroom/stories/lincoln-financial-group-recognized-for-excellence-in-employee-development-and-leadership-programs">Lincoln Financial Group recognized for excellence in employee development and leadership programs</a></p>
+</article></main>
+<section class="band tint"><div class="in"><h2>More of my work</h2><div class="next"><a href="bleeding-kid-clause.html">The Bleeding Kid Clause</a><a href="saying-no-to-yoshi.html">Saying No to Yoshi</a><a href="ai-work.html">AI Work</a><a href="elearning.html">eLearning Samples</a></div></div></section>
+<footer><div class="in">Benjamin Ray Brogdon, St. Louis, Missouri</div></footer>
+</body></html>

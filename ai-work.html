@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Work | Benjamin Ray Brogdon</title>
+<style>
+@font-face{font-family:Federo;src:url(fonts/federo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Selawik;src:url(fonts/selawk.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Selawik;font-weight:600 700;src:url(fonts/selawksb.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--main:#0077a3;--deep:#006a92;--ink:#0d2430;--pop:#c2410c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Segoe UI",Selawik,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Federo,"Segoe UI",Selawik,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,60px)}h2{font-size:clamp(31px,3.6vw,43px)}h3{font-size:clamp(26px,2.6vw,32px)}
+a{color:var(--main);font-weight:600;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.band{padding:clamp(40px,6vw,84px) max(5vw,18px)}.in{max-width:1160px;margin:auto}
+.main{color:#fff;background:var(--main)}.pop{background:var(--pop);color:#fff}.main a,.pop a{color:#fff}
+/* deco sunburst rising from the bottom edge */
+.main{background:repeating-conic-gradient(from -90deg at 50% 100%,var(--deep) 0 5deg,var(--main) 5deg 10deg)}
+.hero{border-bottom:6px solid #fff;box-shadow:0 6px 0 var(--ink);position:relative}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-bottom:clamp(28px,4vw,56px)}
+nav a{color:#fff;text-decoration:none;padding:10px 0}nav a:first-child{font:400 24px Federo,"Segoe UI",sans-serif;margin-right:auto}nav a:hover{text-decoration:underline}
+.hero{padding-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.stack>*+*{margin-top:18px}.lead{font-size:19px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:13px 22px;border-radius:4px}.btn:hover{background:#24475a}
+.main .btn{background:#fff;color:var(--ink)}.main .btn:hover{background:#dceef5}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px}.btn.line:hover{background:var(--ink);color:#fff}
+.main .btn.line{background:var(--deep);color:#fff}.main .btn.line:hover{background:var(--ink)}
+.me{display:grid;grid-template-columns:clamp(130px,17vw,210px) 1fr;gap:26px;align-items:center}.me img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 0 0 3px #fff,0 0 0 7px var(--ink)}.me .lead{font-size:18px}
+/* playable decision */
+#sim{background:var(--ink);color:#fff;border-radius:4px;box-shadow:0 0 0 3px #fff,0 0 0 8px var(--ink);padding:clamp(20px,2.6vw,32px)}
+#sim p{margin-bottom:14px}#sim .said{font-size:20px;font-weight:600;line-height:1.4}
+#sim button{display:block;width:100%;min-height:48px;margin-top:10px;padding:12px 16px;text-align:left;font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;color:#fff;background:#1b3b4b;border:1px solid #7fa3b5;border-radius:4px;cursor:pointer}
+#sim button:hover{background:#28536a}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;font-size:15px}
+.meters div div{height:10px;border-radius:5px;background:#34586a;overflow:hidden;margin-top:5px}
+.meters i{display:block;height:100%;width:50%;background:#fff;transition:width .4s}
+
+.work{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px clamp(28px,5vw,72px);padding:clamp(30px,4vw,52px) 0;border-top:2px solid var(--ink)}
+.work:first-of-type{margin-top:28px}.work .stack p{max-width:38em}
+.tag{color:var(--pop);font-weight:600;margin-bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.facts b{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1.1;font-family:Federo,sans-serif;font-weight:400;color:var(--pop)}.facts span{font-size:15px;line-height:1.4;display:block}
+.small{font-size:15px}.links{display:flex;flex-wrap:wrap;gap:8px 24px}
+blockquote{margin:0;font-size:clamp(21px,2.4vw,28px);line-height:1.4;font-weight:600}
+footer{font-size:15px;padding:24px max(5vw,18px);background:var(--ink);color:#fff}
+.fig{background:var(--ink);color:#fff;padding:clamp(20px,2.4vw,30px);border-radius:4px;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.fig h4{margin:0 0 6px;font:400 22px/1.25 Federo,"Segoe UI",sans-serif}.fig>p{font-size:15px;line-height:1.5;margin-bottom:16px}
+.bar{margin-top:14px;font-size:16px}.bar span{float:right;font-weight:600}.bar i{display:block;clear:both;height:16px;margin-top:5px;background:#fff}.bar.top i{background:#f08a4b}
+.path{border-top:1px solid #7fa3b5;padding:13px 0;font-size:16px;line-height:1.45}.path:last-child{padding-bottom:0}.path b{display:block}.path.best b{color:#ffab78}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(24px,3vw,48px);margin-top:28px}.cols h3{font-size:24px;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:36px;gap:0 24px}.steps div{border-top:3px solid var(--pop);padding-top:20px;position:relative}
+.steps div::before{content:"";position:absolute;top:-10px;left:0;width:17px;height:17px;background:var(--pop);transform:rotate(45deg)}.steps h3{font-size:22px;margin-bottom:8px}.steps p{font-size:16px;line-height:1.5}
+.pair>*+*{margin-top:26px}figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:4px}figcaption{font-size:15px;margin-top:8px}
+.make{display:grid;grid-template-columns:300px 1fr;gap:clamp(28px,6vw,90px);align-items:center}.make img{width:100%;height:auto;border-radius:22px;border:8px solid var(--ink)}.make h3{font-size:24px;margin-bottom:4px}.make p{max-width:38em}
+.tint{background:#e3f1f7}
+.job{display:grid;grid-template-columns:150px 1fr 1.5fr;gap:6px 32px;padding:22px 0;border-top:1px solid #6d8a99}.job:first-of-type{margin-top:28px}.job h3{font-size:24px}.dark{background:var(--ink);color:#fff}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(32px,5vw,72px)}.quotes blockquote{font-size:clamp(19px,1.9vw,23px)}
+footer{border-top:1px solid #6d8a99}
+@media(max-width:820px){.make img{max-width:230px;margin:auto}.make,.cols,.steps,.quotes,.job{grid-template-columns:minmax(0,1fr)}.steps div{border-top:0;border-left:3px solid var(--pop);padding:0 0 24px 24px}.steps div::before{top:4px;left:-10px}.steps div:last-child{padding-bottom:0}}
+@media(max-width:820px){.two,.work{grid-template-columns:minmax(0,1fr)}nav a:first-child{width:100%}}
+@media(max-width:480px){.me{grid-template-columns:minmax(0,1fr)}.me img{width:180px;margin:7px}nav{column-gap:14px;font-size:15px}.facts{gap:12px}.facts span{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.who{margin:14px 0 18px;display:grid;grid-template-columns:clamp(110px,34%,160px) 1fr;gap:18px;align-items:center}.who img{width:100%;height:auto;display:block;border-radius:4px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px;margin:28px 0 24px}.vids a{color:inherit;text-decoration:none;display:block}.vids h3{margin:14px 0 4px}.vids a:hover h3{text-decoration:underline}.shot{position:relative;display:block}.shot img{width:100%;height:auto;display:block;border-radius:4px}.shot:after{content:"";position:absolute;right:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:var(--pop) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/28px no-repeat}.vids a{font-weight:400}
+
+.page{max-width:820px;margin:auto}.page>*+*{margin-top:20px}.page h2{margin-top:56px;font-size:clamp(28px,3.2vw,38px)}.page h3{margin-top:34px;font-size:26px}.page>h2:first-child{margin-top:0}
+.page ul,.page ol{margin-bottom:0;padding-left:1.3em}.page li+li{margin-top:9px}
+.top{padding-bottom:clamp(36px,5vw,64px)}.top .sub{font-size:clamp(19px,2vw,23px);margin-top:14px}.top h1{max-width:18em}
+.note{background:#e3f1f7;border-radius:4px;padding:20px 24px}.note>*+*{margin-top:6px}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}.split>div>*+*{margin-top:18px}
+.stat p:first-child{font:400 28px/1.2 Federo,sans-serif;color:var(--pop)}.stat b{font-weight:400}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid #b9cdd6}tr:last-child>*{border-bottom:1px solid #b9cdd6}th[scope=col]{color:var(--pop);border-top:2px solid var(--ink)}th[scope=row]{min-width:120px}
+details{border-top:2px solid var(--ink);padding:16px 0 4px}details+details{margin-top:12px}details>*+*{margin-top:14px}details details{border-top:1px solid #b9cdd6;margin-left:0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:baseline}summary::-webkit-details-marker{display:none}summary h3,summary h4{margin:0!important}summary h4{font:600 18px/1.4 "Segoe UI",Selawik,sans-serif}summary::after{content:"+";font-size:28px;line-height:1;color:var(--pop)}details[open]>summary::after{content:"−"}summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.course{border-left:4px solid var(--pop);padding:4px 0 4px 18px;font-size:19px;margin-top:30px!important}.course+p{margin-top:8px!important}
+.ask{background:var(--ink);color:#fff;border-radius:4px;padding:26px 28px;margin-top:48px!important}.ask p{font-size:21px;margin-bottom:16px}.ask .btn{background:#fff;color:var(--ink)}.ask .btn.line{background:none;color:#fff}
+.prompt{background:#f1f6f8;border-radius:4px;padding:20px 24px}.prompt>*+*{margin-top:12px}.next{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px}
+figure img[width="313"]{width:min(100%,360px)}
+@media(max-width:480px){th[scope=row]{min-width:92px}}
+</style></head><body>
+<header class="band main hero top"><div class="in"><nav aria-label="Main"><a href="index.html">Benjamin Ray Brogdon</a><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a href="index.html#ai">AI</a><a href="index.html#writing">Writing</a><a href="index.html#contact">Contact</a></nav>
+<h1>AI Work</h1></div></header>
+<main class="band"><article class="page">
+<p>Here you’ll find a growing list of projects implementing artificial intelligence tools into my current workflows.</p>
+<h2>Meet My Agents</h2>
+<p>“Callie” and “Calvin” help me manage the two aspects of my current role, learning systems design and learning management systems administrator. Together, these assistants demonstrate my ability to combine AI, instructional design, performance consulting, analytics, and business strategy to create practical workplace solutions.</p>
+<details><summary><h3>Callie: Virtual Learning Performance Consultant</h3></summary><p>I designed and iteratively refined <b>Callie</b>, a custom AI assistant built to support instructional design, performance consulting, change management, learning analytics, and evaluation workflows.</p>
+<p>Or, in her own words,</p>
+<p>“I serve as Benjamin’s Virtual Learning Performance Consultant, helping translate business challenges into measurable performance improvement. By combining performance consulting, learning strategy, instructional design, change management, and analytics, I help ensure that people, processes, and learning solutions work together to drive meaningful business results.”</p>
+<p>Callie was configured to guide learning and business stakeholders through structured performance analysis using established frameworks such as ADKAR and Kirkpatrick. Rather than assuming training is the solution, the assistant helps diagnose performance gaps, identify root causes, recommend interventions, and align learning initiatives with measurable business outcomes.</p>
+<p>The assistant functions as a thought partner throughout the learning lifecycle, from needs analysis and solution architecture to implementation planning, evaluation strategy, and continuous improvement.</p>
+<p>My work included:</p>
+<ul><li>AI persona design</li><li>Prompt architecture and governance</li><li>Performance consulting workflows</li><li>Change management integration</li><li>Learning evaluation frameworks</li><li>Learning analytics interpretation</li><li>Quality and safety guardrails</li><li>Iterative testing and refinement</li></ul>
+<p><b>Prompt Engineering Example</b></p>
+<p>“Act as an experienced learning strategist, instructional designer, performance consultant, and change management advisor. Help diagnose business and performance problems before recommending learning solutions.</p>
+<p>Apply:</p>
+<ul><li>ADKAR (Awareness, Desire, Knowledge, Ability, Reinforcement)</li><li>Kirkpatrick Levels 1-4 (Reaction, Learning, Behavior, Results)</li></ul>
+<p>For each request:</p>
+<ol><li>Define the desired business outcome.</li><li>Identify the required employee behaviors.</li><li>Diagnose performance barriers.</li><li>Determine whether learning is the appropriate intervention.</li><li>Recommend learning and non-learning solutions.</li><li>Define measurements for success.</li></ol>
+<p>Prioritize performance improvement over training creation.”</p></details>
+<details><summary><h3>Calvin: Virtual Learning Systems &amp; Analytics Partner</h3></summary><p><b>Calvin</b> is a custom AI assistant I designed to support learning operations, analytics, process improvement, systems thinking, and technology-enabled performance solutions.</p>
+<p>According to Calvin, “I help Benjamin connect learning strategy to business performance. By combining data, measurement, and operational insight, I help identify performance gaps, evaluate learning effectiveness, and demonstrate measurable impact.<br>I provide the evidence and analysis needed to make confident decisions, strengthen learning operations, and ensure learning initiatives drive capability, adoption, and results.”</p>
+<p>Calvin helps translate business questions into actionable insights by analyzing data, identifying trends, evaluating workflows, supporting learning technology decisions, and recommending operational improvements.</p>
+<p>Rather than focusing solely on content development, Calvin helps connect learning initiatives to organizational processes, systems, measurements, and business outcomes.</p>
+<p>My work included:</p>
+<ul><li>AI persona design</li><li>Prompt engineering</li><li>Learning operations support</li><li>Learning analytics workflows</li><li>Data interpretation frameworks</li><li>Systems thinking integration</li><li>Process improvement methodologies</li><li>AI governance and guardrails</li><li>Iterative testing and optimization</li></ul>
+<h3>Prompt Engineering Example</h3>
+<div class="prompt"><p>“Act as an experienced learning systems strategist, business analyst, learning operations consultant, and data-informed decision partner.</p>
+<p>For every request:</p>
+<ol><li>Clarify the desired business outcome.</li><li>Identify available data sources.</li><li>Analyze trends and patterns.</li><li>Distinguish facts from assumptions.</li><li>Identify operational bottlenecks.</li><li>Recommend both learning and non-learning interventions.</li><li>Define meaningful success measures.</li><li>Explain risks, dependencies, and next steps.</li></ol>
+<p>Prioritize evidence, operational efficiency, and measurable business outcomes over activity metrics.”</p></div></details>
+<h2>Projects</h2>
+<details><summary><h3>Create a Conflicts of Interest Disclosure Tool</h3></summary><p>I used Microsoft Copilot to turn the meeting notes in the image below into a Bootstrap-enabled HTML page that transforms a wall of text into an interactive compliance tool. In about 45 minutes of work with an agent I created specifically for the task, I went from these meeting notes:</p>
+<figure><a href="img/coi-notes.jpg"><img src="img/coi-notes.jpg" alt="Rough meeting notes about conflicts of interest in a plain text editor" loading="lazy" width="736" height="297"></a></figure>
+<p>to this fully interactive page:</p>
+<p class="btns"><a class="btn" href="conflict-of-interest-demo.html">Open the interactive page</a></p>
+<p>The tool will live in Litmos as a module connected to the 2026 Code of Business Conduct. Once a conflict is identified, learners will be asked to disclose the nature of the conflict to Compliance for further investigation.</p></details>
+</article></main>
+<section class="band tint"><div class="in"><h2>More of my work</h2><div class="next"><a href="bleeding-kid-clause.html">The Bleeding Kid Clause</a><a href="saying-no-to-yoshi.html">Saying No to Yoshi</a><a href="best-of-intentions.html">Mitigating the Best of Intentions</a><a href="elearning.html">eLearning Samples</a></div></div></section>
+<footer><div class="in">Benjamin Ray Brogdon, St. Louis, Missouri</div></footer>
+</body></html>
