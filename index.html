@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benjamin Ray Brogdon</title>
+<meta name="description" content="Learning design portfolio: branching simulations, performance consulting, and AI workflows.">
+<style>
+@font-face{font-family:Federo;src:url(fonts/federo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Selawik;src:url(fonts/selawk.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Selawik;font-weight:600 700;src:url(fonts/selawksb.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--main:#0077a3;--deep:#006a92;--ink:#0d2430;--pop:#c2410c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Segoe UI",Selawik,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Federo,"Segoe UI",Selawik,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,60px)}h2{font-size:clamp(31px,3.6vw,43px)}h3{font-size:clamp(26px,2.6vw,32px)}
+a{color:var(--main);font-weight:600;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.band{padding:clamp(40px,6vw,84px) max(5vw,18px)}.in{max-width:1160px;margin:auto}
+.main{color:#fff;background:var(--main)}.pop{background:var(--pop);color:#fff}.main a,.pop a{color:#fff}
+/* deco sunburst rising from the bottom edge */
+.main{background:repeating-conic-gradient(from -90deg at 50% 100%,var(--deep) 0 5deg,var(--main) 5deg 10deg)}
+.hero{border-bottom:6px solid #fff;box-shadow:0 6px 0 var(--ink);position:relative}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-bottom:clamp(28px,4vw,56px)}
+nav a{color:#fff;text-decoration:none;padding:10px 0}nav a:first-child{font:400 24px Federo,"Segoe UI",sans-serif;margin-right:auto}nav a:hover{text-decoration:underline}
+.hero{padding-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.stack>*+*{margin-top:18px}.lead{font-size:19px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:13px 22px;border-radius:4px}.btn:hover{background:#24475a}
+.main .btn{background:#fff;color:var(--ink)}.main .btn:hover{background:#dceef5}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px}.btn.line:hover{background:var(--ink);color:#fff}
+.main .btn.line{background:var(--deep);color:#fff}.main .btn.line:hover{background:var(--ink)}
+.me{display:grid;grid-template-columns:clamp(130px,17vw,210px) 1fr;gap:26px;align-items:center}.me img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 0 0 3px #fff,0 0 0 7px var(--ink)}.me .lead{font-size:18px}
+/* playable decision */
+#sim{background:var(--ink);color:#fff;border-radius:4px;box-shadow:0 0 0 3px #fff,0 0 0 8px var(--ink);padding:clamp(20px,2.6vw,32px)}
+#sim p{margin-bottom:14px}#sim .said{font-size:20px;font-weight:600;line-height:1.4}
+#sim button{display:block;width:100%;min-height:48px;margin-top:10px;padding:12px 16px;text-align:left;font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;color:#fff;background:#1b3b4b;border:1px solid #7fa3b5;border-radius:4px;cursor:pointer}
+#sim button:hover{background:#28536a}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;font-size:15px}
+.meters div div{height:10px;border-radius:5px;background:#34586a;overflow:hidden;margin-top:5px}
+.meters i{display:block;height:100%;width:50%;background:#fff;transition:width .4s}
+
+.work{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px clamp(28px,5vw,72px);padding:clamp(30px,4vw,52px) 0;border-top:2px solid var(--ink)}
+.work:first-of-type{margin-top:28px}.work .stack p{max-width:38em}
+.tag{color:var(--pop);font-weight:600;margin-bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.facts b{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1.1;font-family:Federo,sans-serif;font-weight:400;color:var(--pop)}.facts span{font-size:15px;line-height:1.4;display:block}
+.small{font-size:15px}.links{display:flex;flex-wrap:wrap;gap:8px 24px}
+blockquote{margin:0;font-size:clamp(21px,2.4vw,28px);line-height:1.4;font-weight:600}
+footer{font-size:15px;padding:24px max(5vw,18px);background:var(--ink);color:#fff}
+.fig{background:var(--ink);color:#fff;padding:clamp(20px,2.4vw,30px);border-radius:4px;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.fig h4{margin:0 0 6px;font:400 22px/1.25 Federo,"Segoe UI",sans-serif}.fig>p{font-size:15px;line-height:1.5;margin-bottom:16px}
+.bar{margin-top:14px;font-size:16px}.bar span{float:right;font-weight:600}.bar i{display:block;clear:both;height:16px;margin-top:5px;background:#fff}.bar.top i{background:#f08a4b}
+.path{border-top:1px solid #7fa3b5;padding:13px 0;font-size:16px;line-height:1.45}.path:last-child{padding-bottom:0}.path b{display:block}.path.best b{color:#ffab78}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(24px,3vw,48px);margin-top:28px}.cols h3{font-size:24px;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:36px;gap:0 24px}.steps div{border-top:3px solid var(--pop);padding-top:20px;position:relative}
+.steps div::before{content:"";position:absolute;top:-10px;left:0;width:17px;height:17px;background:var(--pop);transform:rotate(45deg)}.steps h3{font-size:22px;margin-bottom:8px}.steps p{font-size:16px;line-height:1.5}
+.pair>*+*{margin-top:26px}figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:4px}figcaption{font-size:15px;margin-top:8px}
+.make{display:grid;grid-template-columns:300px 1fr;gap:clamp(28px,6vw,90px);align-items:center}.make img{width:100%;height:auto;border-radius:22px;border:8px solid var(--ink)}.make h3{font-size:24px;margin-bottom:4px}.make p{max-width:38em}
+.tint{background:#e3f1f7}
+.job{display:grid;grid-template-columns:150px 1fr 1.5fr;gap:6px 32px;padding:22px 0;border-top:1px solid #6d8a99}.job:first-of-type{margin-top:28px}.job h3{font-size:24px}.dark{background:var(--ink);color:#fff}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(32px,5vw,72px)}.quotes blockquote{font-size:clamp(19px,1.9vw,23px)}
+footer{border-top:1px solid #6d8a99}
+@media(max-width:820px){.make img{max-width:230px;margin:auto}.make,.cols,.steps,.quotes,.job{grid-template-columns:minmax(0,1fr)}.steps div{border-top:0;border-left:3px solid var(--pop);padding:0 0 24px 24px}.steps div::before{top:4px;left:-10px}.steps div:last-child{padding-bottom:0}}
+@media(max-width:820px){.two,.work{grid-template-columns:minmax(0,1fr)}nav a:first-child{width:100%}}
+@media(max-width:480px){.me{grid-template-columns:minmax(0,1fr)}.me img{width:180px;margin:7px}nav{column-gap:14px;font-size:15px}.facts{gap:12px}.facts span{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.who{margin:14px 0 18px;display:grid;grid-template-columns:clamp(110px,34%,160px) 1fr;gap:18px;align-items:center}.who img{width:100%;height:auto;display:block;border-radius:4px}
+</style></head><body>
+<header class="band main hero"><div class="in">
+<nav aria-label="Main"><a href="#top">Benjamin Ray Brogdon</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#ai">AI</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>
+<div class="two" id="top">
+<div class="stack">
+<h1>I design for measurable impact, not just course completion.</h1>
+<div class="me"><img src="img/benjamin-illustrated.jpg" width="720" height="720" alt="Comic-style portrait of Benjamin Ray Brogdon, smiling, in a cream zip sweater over a plaid shirt"><div class="stack"><p class="lead">Currently based in St. Louis, MO, USA, I’m a senior instructional designer with over 20 years in enterprise learning. I diagnose the performance need and behavioral change requested <b>first</b>, <i>before</i> recommending training, performance support, better communication, or a better process.</p>
+<p class="lead">My simulation work has won Gold multiple times at the annual Brandon Hall awards.</p></div></div>
+<div class="btns"><a class="btn" href="#work">See my work</a><a class="btn line" href="#contact">Get in touch</a></div>
+</div>
+<section id="sim" aria-label="Try a decision from a simulation">
+<div class="meters"><div>Standing: <span id="sv">5</span><div><i id="sb"></i></div></div><div>Self-Worth: <span id="wv">5</span><div><i id="wb"></i></div></div></div>
+<div id="play" aria-live="polite"><p>Your son got hurt at recess. You messaged your manager and left to get him. The next morning:</p>
+<p class="said">“You should have asked permission.”</p><p>How do you respond?</p></div>
+<div id="opts"></div>
+</section>
+</div></div></header>
+
+<main>
+<section class="band" id="work"><div class="in">
+<h2>Simulations that measure judgment, not recall.</h2>
+<article class="work"><div class="stack"><p class="tag">Playable prototype</p><h3>The Bleeding Kid Clause</h3>
+<p>Most workplace training assumes that the learner is interacting with a reasonable person on the other side of the conversation. Logic presupposes that you react in one way, yet no rational workplace would tolerate toxic behavior. This branching simulation is designed for people who know that they need to leave their current situation and are unable to do so yet. Two meters pull against each other: your position at work (standing), and how you feel about yourself on the drive home (self-worth).</p>
+<p>I designed and wrote it independently, then checked the scoring against all 3,072 possible routes. Further writing and learner testing are my next steps.</p>
+<div class="links"><a href="https://brogdonbr.github.io/toxic-workplace-sim/">Play the simulation</a><a href="https://brogdonia.notion.site/43e099e43f8c812a99f3dddf7efb43a0">Read the case study</a></div></div><div class="fig"><h4>Where the 3,072 routes end up</h4><p>Keeping the job at your own expense is the easiest place to land.</p><div class="bar">The Doormat<span>47%</span><i style="width:94%"></i></div><div class="bar">Running on Empty<span>21%</span><i style="width:42%"></i></div><div class="bar top">The Survivor<span>18%</span><i style="width:36%"></i></div><div class="bar">The Martyr<span>15%</span><i style="width:30%"></i></div></div></article>
+
+<article class="work"><div class="stack"><p class="tag">Brandon Hall Gold — Award-Winning Program (2026)</p><h3>Saying No to Yoshi: IBM Consulting Academy</h3>
+<p>I ended up writing a full-length television season of live-action branching simulations for IBM’s Band 9 consultants, set inside one fictional client account with a cast that remembers what you did and holds you accountable for it. I designed the story, decisions, and scoring to align with the IBM skills matrix. Collaborating with global subject matter experts, I wrote the scripts, built the simulations in ETU’s proprietary modeling tool, and was on set in New York for the shoot.</p>
+<div class="facts"><div><b>20x</b><span>reach, from about 5,000 consultants a year toward 100,000</span></div><div><b>27%</b><span>less seat time, because learners test out of what they know</span></div><div><b>81</b><span>net promoter score for the training experience</span></div></div>
+<p class="small">Results reported for the full IBM and ETU program of more than 40 simulations, 9 of which were mine.</p>
+<div class="links"><a href="https://brogdonia.notion.site/3f8099e43f8c8118b852f9e0eec5b981">Read the case study</a></div></div><div class="pair"><figure><img src="img/on-set.jpg" width="1400" height="1050" loading="lazy" alt="A camera monitor on a film set shows an actor mid-scene. Behind it are a crew member, a studio light and a Manhattan street."><figcaption>On set at Astor Place, New York, December 2022</figcaption></figure><div class="fig"><h4>One decision, three believable answers</h4><p>Yoshi, the client, is excited about blockchain. It’s well outside the project’s scope.</p><div class="path"><b>Say yes to keep him happy</b>He’s delighted, and now he thinks he has a green light. Your partner has to walk back the scope creep.</div><div class="path"><b>Tell him the facts plainly</b>Everything you say is true. He hears a no, not a partner.</div><div class="path best"><b>Find the common ground</b>You share the interest and connect him with IBM’s blockchain experts in a separate conversation.</div></div></div></article>
+
+<article class="work"><div class="stack"><p class="tag">2023 Brandon Hall Group Gold Award — Best Unique or Innovative Leadership Program.</p><h3>Mitigating the Best of Intentions: Lincoln Financial Group</h3>
+<p>One 10-minute simulation for 600 people managers, built with synthetic avatars. The learner has to help a well-meaning colleague see his own bias, then do it again when it’s harder to spot. The best path is always the question that lets him get there himself.</p>
+<p>It was part of Lincoln’s Leadership Lab, which won Gold for Best Unique or Innovative Leadership Program.</p>
+<div class="links"><a href="https://brogdonia.notion.site/3f9099e43f8c81c4b686e228c0d7c0b3">Read the case study</a></div></div><div class="fig"><h4>Never tell him he’s biased</h4><div class="who"><img src="img/alejandro.jpg" width="313" height="231" loading="lazy" alt="Alejandro, a synthetic avatar: a gray-haired man in a dark polo shirt"><p>Alejandro says Neve isn’t “the right kind of person” for the project.</p></div><div class="path"><b>“Jacob doesn’t have capacity, so it has to be Neve.”</b>The project moves on. The bias stays exactly where it was.</div><div class="path"><b>“Are you sure you’re not dismissing Neve prematurely?”</b>True, but it’s an accusation, and he gets defensive.</div><div class="path best"><b>“What do you mean by ‘right kind of person’?”</b>He starts unpacking his own assumption.</div></div></article>
+</div></section>
+
+<section class="band tint"><div class="in"><h2>I find the real problem before I build anything</h2>
+<div class="steps"><div><h3>Outcome</h3><p>What does the business need to change?</p></div><div><h3>Behavior</h3><p>What do people have to do differently?</p></div><div><h3>Barriers</h3><p>What’s stopping them now?</p></div><div><h3>Solution</h3><p>Is it training, or something simpler?</p></div><div><h3>Measure</h3><p>How will we know it worked?</p></div></div></div></section>
+
+<section class="band dark" id="experience"><div class="in"><h2>Where I’ve done it</h2><div class="job"><div>2024 to now</div><h3>Caleres</h3><p>Lead instructional design and administer the LMS for a global workforce of 10,000. Built AI acceptable use training passed by 1,000 employees with a focus on compliance requirements.</p></div><div class="job"><div>2023 to 2024</div><h3>Dexian Consulting</h3><p>Wrote and developed a three-part interactive video series for a regulated financial services client to introduce a new strategy direction for the firm.</p></div><div class="job"><div>2022 to 2023</div><h3>ETU (Dublin, IRE)</h3><p>Designed simulations for Fortune 500 clients, including IBM, Deloitte, and Lincoln Financial Group.</p></div><div class="job"><div>2016 to 2022</div><h3>Edward Jones</h3><p>Led annual continuing education course development for thousands of licensed financial advisors, before moving into content strategy for the firm’s new learning experience platform.</p></div><div class="job"><div>Education</div><h3>Missouri, WashU, and Tulsa</h3><p>Master of Education in learning systems design <i>summa cum laude</i>, University of Missouri and Master of Arts <i>magna cum laude</i> in English from Washington University in St. Louis. Bachelor of Arts in English and Philosophy, certificate in Classics, <i>magna cum laude</i>, University of Tulsa.</p></div></div></section>
+
+<section class="band"><div class="in"><h2>Courses built for real audiences</h2>
+<div class="cols"><div><h3>Eight languages, one package</h3><p>Learners choose their language, read the policy, pass a test, and acknowledge it. One Storyline course serves every audience.</p></div>
+<div><h3>Continuing education</h3><p>Annual required learning for Edward Jones, where I spent more than six years and also led delivery as Scrum Master.</p></div>
+<div><h3>Retail, branded or not</h3><p>Rise courses for store teams: one left unbranded so any brand can use it, and one built fully around a single brand.</p></div></div>
+<p style="margin-top:28px"><a href="https://brogdonia.notion.site/3bb099e43f8c807cab13fc9616daa5ef">See eLearning samples</a></p></div></section>
+
+<section class="band pop" id="ai"><div class="in two">
+<div class="stack"><h2>AI assistants that ask whether training is the answer</h2>
+<p><a href="https://brogdonia.notion.site/3e3099e43f8c806694fce3c9334c88b0">See how I built them</a></p></div>
+<div class="stack"><p><b>Callie</b> is a performance consultant. It helps define the business outcome, find the root cause, and choose the right fix, using ADKAR and Kirkpatrick.</p>
+<p><b>Calvin</b> is a learning systems and analytics partner. It turns business questions into evidence: trends, bottlenecks, and measures of success.</p></div>
+</div></section>
+
+<section class="band"><div class="in"><h2 style="margin-bottom:28px">What colleagues say</h2><div class="quotes">
+<blockquote>“Benjamin is a fantastic writer and brings to training an immersive level of thought and detail that makes the end product brim with authenticity. He’s never short for ideas or ways to make training connect with its target audience.”</blockquote>
+<blockquote>“At a time when traditional design methods struggle to keep up with the speed of business and change, Benjamin’s ability to think differently about learning is vitally important.”</blockquote></div>
+<p style="margin-top:24px"><a href="https://www.linkedin.com/in/benjaminbrogdon/details/recommendations/">Read the full recommendations on LinkedIn</a></p></div></section>
+
+
+
+<section class="band tint" id="making"><div class="in make"><img src="img/bandmate.png" width="520" height="1013" loading="lazy" alt="The Bandmate app's metronome, set to 100 beats per minute for baritone">
+<div class="stack"><h2>Things I make with and for my kids</h2><p>Same job, tougher audience. I design these, build them with AI help, and find out fast when something isn’t clear.</p>
+<div><h3>Bandmate</h3><p>A free practice app for band students: metronome, tuner, recorder, and rhythm games for 17 instruments. No account and no ads. <a href="https://brogdonbr.github.io/bandmate/">Try Bandmate</a></p></div>
+<div><h3>Arduino games</h3><p>A Simon memory game, a four-in-one game box, and some noisy gadgets, with wiring notes so other families can build them. <a href="https://github.com/brogdonbr/arduino-games">See the projects</a></p></div>
+<div><h3>A simpler TV remote</h3><p>Twelve big buttons and a switch that picks the room. <a href="https://github.com/brogdonbr/roku-remote">See how it’s built</a></p></div></div></div></section>
+
+<section class="band main" id="writing"><div class="in two">
+<div class="stack"><h2>Bridging the Skills Gap</h2><p><a href="https://brogdonbr.gumroad.com/l/pfsqk">Buy the book on Gumroad</a></p></div>
+<div class="stack"><p>My book on why organizations struggle to develop talent despite spending billions on training, with practical ways to build skill through coaching, deliberate practice, and better measurement.</p>
+<p>I also write on <a href="https://brogdonia.substack.com/">Substack</a>.</p></div>
+</div></section>
+
+<section class="band" id="contact"><div class="in stack"><h2>Let’s talk about your team</h2>
+<p class="lead">I’m happy to walk you through any of this work, including how it was built and what I’d do differently.</p>
+<div class="btns"><a class="btn" href="mailto:benjaminrbrogdon@gmail.com">Email me</a><a class="btn line" href="https://www.linkedin.com/in/benjaminbrogdon/">LinkedIn</a><a class="btn line" href="benjamin-brogdon-cv.pdf">View my CV</a></div></div></section>
+</main>
+<footer><div class="in">Benjamin Ray Brogdon, St. Louis, Missouri</div></footer>
+<script>{
+const $=id=>document.getElementById(id), start=$('play').innerHTML;
+// Same wording and scoring as Episode 1 of the full simulation
+const choices=[
+["“You’re right. That was unprofessional. I’m sorry.”",1,-2,"He nods, satisfied. You just apologized for being a parent, and it stings for the rest of the day."],
+["“My kid was BLEEDING. What did you want me to do?”",-2,1,"It feels great. His face goes very still. You can tell this is going somewhere you won’t like."],
+["“I hear the concern. It was a genuine emergency, and I let you know right away.”",1,1,"You don’t grovel and you don’t escalate. He can’t argue with the facts, so he shifts gears."],
+["Nod. Say nothing.",0,-1,"He takes your silence as agreement. You replay the conversation three times before lunch."]];
+const meters=(s,w)=>{$('sv').textContent=s;$('wv').textContent=w;$('sb').style.width=s*10+'%';$('wb').style.width=w*10+'%'};
+const button=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;$('opts').append(b);return b};
+const show=focus=>{meters(5,5);$('play').innerHTML=start;$('opts').textContent='';const bs=choices.map(c=>button(c[0],()=>{
+  meters(5+c[1],5+c[2]);$('opts').textContent='';
+  $('play').innerHTML='<p>You chose: '+c[0]+'</p><p class="said">'+c[3]+'</p><p><a href="https://brogdonbr.github.io/toxic-workplace-sim/">Play the full simulation</a></p>';
+  button('Try a different answer',()=>show(true)).focus({preventScroll:true})}));
+  if(focus)bs[0].focus({preventScroll:true})};
+show();
+}</script></body></html>
