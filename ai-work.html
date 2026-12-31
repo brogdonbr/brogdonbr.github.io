@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Work | Benjamin Ray Brogdon</title>
+<title>AI, With Adult Supervision | Benjamin Ray Brogdon</title>
 <style>
 @font-face{font-family:Federo;src:url(fonts/federo.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Selawik;src:url(fonts/selawk.woff2) format("woff2");font-display:swap}
@@ -78,14 +78,32 @@ summary{cursor:pointer;list-style:none;display:flex;justify-content:space-betwee
 .prompt{background:#f1f6f8;border-radius:4px;padding:20px 24px}.prompt>*+*{margin-top:12px}.next{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px}
 figure img[width="313"]{width:min(100%,360px)}
 @media(max-width:480px){th[scope=row]{min-width:92px}}
+
+.chat{background:var(--ink);color:#fff;border-radius:6px;padding:28px;display:grid;gap:14px}.chat p{margin:0}
+.say{max-width:78%;border-radius:14px;padding:13px 18px}.say.bot{background:#1f3a48;border-bottom-left-radius:3px;justify-self:start}.say.mine{background:#fff;color:var(--ink);border-bottom-right-radius:3px;justify-self:end}
+.say b.w{display:block;font-size:14px;margin-bottom:3px}.say code{font-size:.95em}
+.punch{font:400 clamp(24px,3vw,34px)/1.25 Federo,sans-serif;color:var(--pop);margin-top:30px!important}
+.wide{max-width:1152px;margin:auto}.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;margin-top:28px}
+.agent{border-top:4px solid var(--pop);background:#fff;padding:24px 26px}.agent>*+*{margin-top:12px}.agent h3{font-size:30px}.agent .role{font-weight:600;color:var(--pop)}.agent details{border-top:1px solid #b9cdd6;margin-top:18px}.agent summary h4{font-size:17px}.agent ul,.agent ol{padding-left:1.3em}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center;margin-top:28px}.ba figure{margin:0}.ba img{width:100%;height:auto;border:1px solid #b9cdd6;border-radius:4px}.ba .t{text-align:center;font:400 24px/1.15 Federo,sans-serif;color:var(--pop)}.ba .t::after{content:"→";display:block;font:400 34px/1 "Segoe UI",sans-serif}
+@media(max-width:760px){.ba{grid-template-columns:1fr}.ba .t::after{content:"↓"}.say{max-width:92%}}
 </style></head><body>
 <header class="band main hero top"><div class="in"><nav aria-label="Main"><a href="index.html">Benjamin Ray Brogdon</a><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a href="index.html#ai">AI</a><a href="index.html#writing">Writing</a><a href="index.html#contact">Contact</a></nav>
-<h1>AI Work</h1></div></header>
-<main class="band"><article class="page">
-<p>Here you’ll find a growing list of projects implementing artificial intelligence tools into my current workflows.</p>
-<h2>Meet My Agents</h2>
-<p>“Callie” and “Calvin” help me manage the two aspects of my current role, learning systems design and learning management systems administrator. Together, these assistants demonstrate my ability to combine AI, instructional design, performance consulting, analytics, and business strategy to create practical workplace solutions.</p>
-<details><summary><h3>Callie: Virtual Learning Performance Consultant</h3></summary><p>I designed and iteratively refined <b>Callie</b>, a custom AI assistant built to support instructional design, performance consulting, change management, learning analytics, and evaluation workflows.</p>
+<h1>AI, With Adult Supervision</h1><p class="sub">What I build with AI, and where I stop to ask questions first</p></div></header>
+<main><section class="band"><div class="page">
+<h2>What in the Actual Fork Is an IPYNB File, and What Am I Supposed to Do With It?</h2>
+<div class="chat">
+<div class="say bot"><b class="w">ChatGPT</b><p>Ah — <code>.ipynb</code> is a <b>Jupyter Notebook</b> file. It isn’t really a normal document you open by double-clicking. […] If you tell me <b>what you downloaded it for / where it came from</b>, I can tell you exactly what to do with it.</p></div>
+<div class="say mine"><b class="w">Me</b><p>Well, Copilot gave it to me as a solution to a problem I’m having. I need to build a workbook from a massive amount of text data in emails.</p></div>
+<div class="say bot"><b class="w">ChatGPT</b><p>Ahhh. <b>That changes everything.</b> 😄 Copilot gave you a Jupyter Notebook as the <i>solution</i> to an Excel/data-processing problem. You don’t necessarily need to know anything about Jupyter.</p></div>
+<div class="say bot"><b class="w">ChatGPT</b><p>First: don’t run the notebook yet. <b>Upload the <code>.ipynb</code> file here.</b></p></div>
+</div>
+<p class="punch">Upload the file with tons of sensitive work data into ChatGPT for deep analysis? What could go wrong???</p>
+<!-- DRAFT --><p>Two AI tools, one simple question, and the riskiest step arrived sounding like help. That’s the moment I design for: people need to know when to stop, not just what to click.</p>
+</div></section>
+<section class="band tint"><div class="wide"><h2>Meet My Agents</h2>
+<p style="margin-top:14px;max-width:46em">“Callie” and “Calvin” help me manage the two aspects of my current role, learning systems design and learning management systems administrator.</p>
+<div class="agents"><div class="agent"><h3>Callie</h3><p class="role">Virtual Learning Performance Consultant</p><p>Helps diagnose performance gaps, identify root causes, recommend interventions, and align learning initiatives with measurable business outcomes.</p><details><summary><h4>How I built Callie, and the prompt behind it</h4></summary><p>I designed and iteratively refined <b>Callie</b>, a custom AI assistant built to support instructional design, performance consulting, change management, learning analytics, and evaluation workflows.</p>
 <p>Or, in her own words,</p>
 <p>“I serve as Benjamin’s Virtual Learning Performance Consultant, helping translate business challenges into measurable performance improvement. By combining performance consulting, learning strategy, instructional design, change management, and analytics, I help ensure that people, processes, and learning solutions work together to drive meaningful business results.”</p>
 <p>Callie was configured to guide learning and business stakeholders through structured performance analysis using established frameworks such as ADKAR and Kirkpatrick. Rather than assuming training is the solution, the assistant helps diagnose performance gaps, identify root causes, recommend interventions, and align learning initiatives with measurable business outcomes.</p>
@@ -98,8 +116,7 @@ figure img[width="313"]{width:min(100%,360px)}
 <ul><li>ADKAR (Awareness, Desire, Knowledge, Ability, Reinforcement)</li><li>Kirkpatrick Levels 1-4 (Reaction, Learning, Behavior, Results)</li></ul>
 <p>For each request:</p>
 <ol><li>Define the desired business outcome.</li><li>Identify the required employee behaviors.</li><li>Diagnose performance barriers.</li><li>Determine whether learning is the appropriate intervention.</li><li>Recommend learning and non-learning solutions.</li><li>Define measurements for success.</li></ol>
-<p>Prioritize performance improvement over training creation.”</p></details>
-<details><summary><h3>Calvin: Virtual Learning Systems &amp; Analytics Partner</h3></summary><p><b>Calvin</b> is a custom AI assistant I designed to support learning operations, analytics, process improvement, systems thinking, and technology-enabled performance solutions.</p>
+<p>Prioritize performance improvement over training creation.”</p></details></div><div class="agent"><h3>Calvin</h3><p class="role">Virtual Learning Systems &amp; Analytics Partner</p><p>Helps connect learning initiatives to organizational processes, systems, measurements, and business outcomes.</p><details><summary><h4>How I built Calvin, and the prompt behind it</h4></summary><p><b>Calvin</b> is a custom AI assistant I designed to support learning operations, analytics, process improvement, systems thinking, and technology-enabled performance solutions.</p>
 <p>According to Calvin, “I help Benjamin connect learning strategy to business performance. By combining data, measurement, and operational insight, I help identify performance gaps, evaluate learning effectiveness, and demonstrate measurable impact.<br>I provide the evidence and analysis needed to make confident decisions, strengthen learning operations, and ensure learning initiatives drive capability, adoption, and results.”</p>
 <p>Calvin helps translate business questions into actionable insights by analyzing data, identifying trends, evaluating workflows, supporting learning technology decisions, and recommending operational improvements.</p>
 <p>Rather than focusing solely on content development, Calvin helps connect learning initiatives to organizational processes, systems, measurements, and business outcomes.</p>
@@ -109,14 +126,12 @@ figure img[width="313"]{width:min(100%,360px)}
 <div class="prompt"><p>“Act as an experienced learning systems strategist, business analyst, learning operations consultant, and data-informed decision partner.</p>
 <p>For every request:</p>
 <ol><li>Clarify the desired business outcome.</li><li>Identify available data sources.</li><li>Analyze trends and patterns.</li><li>Distinguish facts from assumptions.</li><li>Identify operational bottlenecks.</li><li>Recommend both learning and non-learning interventions.</li><li>Define meaningful success measures.</li><li>Explain risks, dependencies, and next steps.</li></ol>
-<p>Prioritize evidence, operational efficiency, and measurable business outcomes over activity metrics.”</p></div></details>
-<h2>Projects</h2>
-<details><summary><h3>Create a Conflicts of Interest Disclosure Tool</h3></summary><p>I used Microsoft Copilot to turn the meeting notes in the image below into a Bootstrap-enabled HTML page that transforms a wall of text into an interactive compliance tool. In about 45 minutes of work with an agent I created specifically for the task, I went from these meeting notes:</p>
-<figure><a href="img/coi-notes.jpg"><img src="img/coi-notes.jpg" alt="Rough meeting notes about conflicts of interest in a plain text editor" loading="lazy" width="736" height="297"></a></figure>
-<p>to this fully interactive page:</p>
-<p class="btns"><a class="btn" href="conflict-of-interest-demo.html">Open the interactive page</a></p>
-<p>The tool will live in Litmos as a module connected to the 2026 Code of Business Conduct. Once a conflict is identified, learners will be asked to disclose the nature of the conflict to Compliance for further investigation.</p></details>
-</article></main>
+<p>Prioritize evidence, operational efficiency, and measurable business outcomes over activity metrics.”</p></div></details></div></div></div></section>
+<section class="band"><div class="wide"><h2>From meeting notes to a working tool</h2>
+<p style="margin-top:14px;max-width:46em">I used Microsoft Copilot to turn these meeting notes into a Bootstrap-enabled HTML page that transforms a wall of text into an interactive compliance tool, working with an agent I created specifically for the task.</p>
+<div class="ba"><figure><a href="img/coi-notes.jpg"><img src="img/coi-notes.jpg" width="736" height="297" alt="Rough meeting notes about conflicts of interest in a plain text editor"></a><figcaption>The meeting notes</figcaption></figure><div class="t">about 45 minutes</div><figure><a href="conflict-of-interest-demo.html"><img src="img/coi-tool.jpg" width="1200" height="800" alt="The finished conflict of interest page, with a language menu and a first question"></a><figcaption>The interactive page</figcaption></figure></div>
+<p class="btns" style="margin-top:24px"><a class="btn" href="conflict-of-interest-demo.html">Open the interactive page</a></p>
+<p style="margin-top:20px;max-width:46em">The tool will live in Litmos as a module connected to the 2026 Code of Business Conduct. Once a conflict is identified, learners will be asked to disclose the nature of the conflict to Compliance for further investigation.</p></div></section></main>
 <section class="band tint"><div class="in"><h2>More of my work</h2><div class="next"><a href="bleeding-kid-clause.html">The Bleeding Kid Clause</a><a href="saying-no-to-yoshi.html">Saying No to Yoshi</a><a href="best-of-intentions.html">Mitigating the Best of Intentions</a><a href="elearning.html">eLearning Samples</a></div></div></section>
 <footer><div class="in">Benjamin Ray Brogdon, St. Louis, Missouri</div></footer>
 </body></html>
